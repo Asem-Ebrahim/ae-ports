@@ -1,6 +1,6 @@
 # AE Ports
 
-See which ports are open on your servers and which ones should be closed. Written in Go with the standard library only.
+Shows you which ports are open on your server and which ones you should probably close. I wrote it in Go with nothing but the standard library.
 
 ## Install
 
@@ -29,7 +29,7 @@ ae-ports example.com --save web.json
 ae-ports example.com --compare web.json
 ```
 
-The second command shows which ports opened or closed since the first. Run it on a schedule to catch a port that somebody opened by accident.
+The second command shows what opened or closed since the first. Put it on a schedule and you'll catch the port somebody opened by accident.
 
 ## What the labels mean
 
@@ -39,7 +39,7 @@ The second command shows which ports opened or closed since the first. Run it on
 | CHECK | Often left open by accident |
 | CLOSE | Should not be reachable, such as a database or a remote desktop |
 
-The same port can get a different label in a different place. A database open to the internet is marked CLOSE. A database that only your own computer can reach is marked OK.
+The same port can get a different label depending on where it is. A database open to the internet gets CLOSE. If only your own computer can reach it, it's OK.
 
 ## Exit codes
 
@@ -51,13 +51,13 @@ The same port can get a different label in a different place. A database open to
 
 ## What it does on the network
 
-It opens an ordinary connection to each port and closes it again. Services that greet visitors are read once. Quiet ones get a single HTTP request, which can be turned off with `--no-banner`. It does not guess passwords or send attacks, and it checks one host at a time.
+It opens a normal connection to each port and closes it again. If the service says hello, it reads that once. If it stays quiet, it gets a single HTTP request, and you can turn that off with `--no-banner`. It doesn't guess passwords or send attacks, and it does one host at a time.
 
-By default it checks 64 common ports. Use `--ports 1-1024` or `--all` for more. A firewall can hide a port, so an empty result does not prove that nothing is running.
+By default it checks 64 common ports. Use `--ports 1-1024` or `--all` for more. A firewall can hide a port, so an empty result doesn't prove nothing is running.
 
 ## Permission
 
-Check servers you own or have permission to test. Some hosting providers have their own rules about port scans.
+Only check servers you own or have permission to test. Some hosting providers also have their own rules about port scans.
 
 ## Run the tests
 
